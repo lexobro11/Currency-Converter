@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Currency Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+       
+    </style>
+</head>
+
+<body class="min-h-screen bg-gradient-to-br from-sky-100 via-white to-indigo-100 text-slate-800 overflow-x-hidden">
+    <div class="fixed top-[-80px] left-[-80px] w-72 h-72 bg-sky-300/30 rounded-full blur-3xl"></div>
+    <div class="fixed bottom-[-120px] right-[-100px] w-80 h-80 bg-indigo-300/30 rounded-full blur-3xl"></div>
+
+    <main class="relative min-h-screen flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-2xl fade-up float-soft">
+            <div
+                class="bg-white/80 backdrop-blur-xl border border-white/70 rounded-[32px] shadow-2xl p-6 md:p-8 pulse-glow">
+                <div class="text-center mb-8">
+                    <div
+                        class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-sky-500 to-indigo-500 flex items-center justify-center text-white text-2xl shadow-lg mb-4">
+                        💱
+                    </div>
+                    <h1 class="text-3xl md:text-4xl font-bold tracking-tight">Currency Converter</h1>
+                    <p class="text-slate-500 mt-2 text-sm md:text-base">
+                        Convert any supported currency to another instantly
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">Amount</label>
+                        <input id="amount" type="number" min="0" step="any" value="1" placeholder="Enter amount"
+                            class="w-full h-14 rounded-2xl border border-slate-200 bg-white px-4 text-lg outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-400 transition" />
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">Converted Amount</label>
+                        <div id="convertedAmount"
+                            class="w-full h-14 rounded-2xl border border-slate-200 bg-slate-50 px-4 flex items-center text-lg font-semibold text-slate-800">
+                            0.00
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-[1fr_auto_1fr] gap-3 items-end mt-5">
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">From</label>
+                        <select id="fromCurrency"
+                            class="w-full h-14 rounded-2xl border border-slate-200 bg-white px-4 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-400 transition"></select>
+                    </div>
+
+                    <button id="swapBtn"
+                        class="h-14 w-14 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white text-xl shadow-lg hover:scale-105 active:scale-95 transition"
+                        title="Swap currencies">
+                        ⇄
+                    </button>
+
+                    <div>
+                        <label class="block text-sm font-medium text-slate-600 mb-2">To</label>
+                        <select id="toCurrency"
+                            class="w-full h-14 rounded-2xl border border-slate-200 bg-white px-4 outline-none focus:ring-4 focus:ring-sky-100 focus:border-sky-400 transition"></select>
+                    </div>
+                </div>
+
+                <button id="convertBtn"
+                    class="w-full mt-6 h-14 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 text-white font-semibold text-base shadow-lg hover:scale-[1.01] active:scale-[0.99] transition">
+                    Convert
+                </button>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="rounded-2xl bg-sky-50 border border-sky-100 p-4">
+                        <p class="text-sm text-slate-500 mb-1">Exchange Rate</p>
+                        <p id="rateText" class="text-lg font-semibold text-slate-800">Loading...</p>
+                    </div>
+
+                    <div class="rounded-2xl bg-indigo-50 border border-indigo-100 p-4">
+                        <p class="text-sm text-slate-500 mb-1">Status</p>
+                        <p id="status" class="text-lg font-semibold text-slate-800">Fetching currencies...</p>
+                    </div>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p id="updatedAt" class="text-xs text-slate-400"></p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <script src="main.js"></script>
+</body>
+
+</html>
